@@ -48,12 +48,12 @@ doing this expansion and taking the coefficient on $x^{20}$ gets $24$ ways to fo
 
 ### Extra credit
 
-for the general question, i tried manipulating the polynomials above, taking residues, and so on before striking on a very clean solution space approach.
+for the general question, i thought to manipulate the polynomials above, take residues, and so on before striking on a clean solution space approach.
 
 what volume of the solution space $(N_2,N_3,N_6,N_7,N_8)$ corresponds to valid deconstructions of $N$?
 
-if a particular point is valid, then $2N_2 + 3N_3 + 6N_6 + 7N_7 + 8N+9 = N$.
-so, we can integrate the $\delta$-distribution over all possible combos
+if a particular point $\left(N_2,N_3,N_6,N_7,N_8\right)$ is valid, then $2N_2 + 3N_3 + 6N_6 + 7N_7 + 8N_9 = N$.
+approximating the discrete sum as a volume integral over solution space, we can integrate the $\delta$-distribution over all possible combos
 
 $$ \begin{align}
 	\gamma_N \approx \int\limits_0^{\frac12N} &\text{d}N_2 \int\limits_0^{\frac13N} \text{d}N_3 \int\limits_0^{\frac16N} \text{d}N_6 \int\limits_0^{\frac17N} \text{d}N_7 \int\limits_0^{\frac18N} \text{d}N_8 \\ &\delta\left(2N_2 + 3N_3 + 6N_6 + 7N_7 + 8N_8 - N\right). 
@@ -78,7 +78,7 @@ $$ \gamma_N \approx \frac{1}{2\cdot3\cdot6\cdot7\cdot8}\int\limits_0^{N} \text{d
 
 the integral comes to $\frac1{4!} N^4$ so, the scaling coefficient $A$ is $\frac{1}{4!}\frac{1}{2\cdot 3\cdot 6\cdot 7\cdot 8}. $
 
-plotting $\gamma_N/N^4$, the plot clearly asymptotes t $A.$
+plotting $\gamma_N/N^4$, the plot clearly asymptotes to $A.$
 
 ```python
 import sympy as sp
