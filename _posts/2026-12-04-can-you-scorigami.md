@@ -92,6 +92,6 @@ the integral comes to $\frac1{4!} N^4$ so, the scaling coefficient $A$ is $\frac
 
 plotting $\gamma_N/N^4$, the plot clearly asymptotes to $A.$
 
-![](/img/2026-12-04-fiddler-scorigami-asymptotics.png){:width="450 px" class="image-centered" caption="Normalized coefficients $\gamma_N / N^4$ from the generating function expansion for $N \le 2000$ (blue) converging to the horizontal asymptote $A = \frac{1\}{4!\cdot 2\cdot 3\cdot 6\cdot 7\cdot 8\} = \frac{1\}{48384\}$ (gold)."}
+![](/img/2026-12-04-fiddler-scorigami-asymptotics.png){:width="600 px" class="image-centered" caption="Normalized coefficients $\gamma_N / N^4$ from the generating function expansion for $N \le 2000$ (blue) converging to the horizontal asymptote $A = \frac{1\}{4!\cdot 2\cdot 3\cdot 6\cdot 7\cdot 8\} = \frac{1\}{48384\}$ (gold)."}
 
 <br>
