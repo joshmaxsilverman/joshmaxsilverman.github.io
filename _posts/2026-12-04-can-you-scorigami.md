@@ -31,8 +31,8 @@ hide_from_recent: true
 
 ## Solution
 
-for the first part, we can represent the number of $2$s, $3$s, ... used by polynomials.
-for e.g. $7$, zero used $7$s corresponds to 1, one used 7 corresponds to $x^7$, two used 7s corresponds to x^{14}, and so on.
+for the first part, we can represent the number of 2s, 3s, ... used by polynomials.
+for e.g. $7$, zero used 7s corresponds to 1, one used 7 corresponds to $x^7$, two used 7s corresponds to x^{14}, and so on.
 were $N$ infinite then the legitimate choices for $7$ would be represented by 
 
 $$ 1 + x^7 + x^{14} + x^{21} + \ldots = \frac{1}{1-x^7}. $$
