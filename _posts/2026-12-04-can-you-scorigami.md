@@ -62,10 +62,10 @@ coeff = series.coeff(x**20)
 
 for the general question, i thought to manipulate the polynomials above, take residues, and so on before striking on a clean solution space approach.
 
-what volume of the solution space $(N_2,N_3,N_6,N_7,N_8)$ corresponds to valid deconstructions of $N$?
+what sub-volume of the solution space corresponds to valid deconstructions of $N$?
 
 if a particular point $\left(N_2,N_3,N_6,N_7,N_8\right)$ is valid, then $2N_2 + 3N_3 + 6N_6 + 7N_7 + 8N_9 = N$.
-approximating the discrete sum as a volume integral over solution space, we can integrate the $\delta$-distribution over all possible combos
+approximating the discrete sum as a volume integral over solution space, we can integrate the $\delta$-distribution over all possible combos (there can be at most $N/2$ twos, $N/3$ threes, and so on...)
 
 $$ \begin{align}
 	\gamma_N \approx \int\limits_0^{\frac12N} &\text{d}N_2 \int\limits_0^{\frac13N} \text{d}N_3 \int\limits_0^{\frac16N} \text{d}N_6 \int\limits_0^{\frac17N} \text{d}N_7 \int\limits_0^{\frac18N} \text{d}N_8 \\ &\delta\left(2N_2 + 3N_3 + 6N_6 + 7N_7 + 8N_8 - N\right). 
