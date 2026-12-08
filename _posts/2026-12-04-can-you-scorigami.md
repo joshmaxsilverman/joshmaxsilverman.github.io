@@ -3,7 +3,7 @@ layout: post
 published: true
 title: Can you “Scorigami”?
 date: 2026/12/04
-subtitle: 
+subtitle: How many ways can you reach the target score in a version of football where everyone gets CTE during the game?
 tags: counting
 source: fiddler
 kind: puzzle
