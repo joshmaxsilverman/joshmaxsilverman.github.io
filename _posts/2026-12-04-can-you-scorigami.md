@@ -72,7 +72,7 @@ $$ \begin{align}
 	\end{align}
 $$
 
-changing variables from the $N_j$ to the subtotals from each kind of number $S_j = j N_j$ we get 
+changing variables from the $N_j$ to the subtotals from each kind of number $S_j = j \cdot N_j$ we get 
 
 $$ \begin{align}
 	\gamma_N \approx \int\limits_0^{N} &\frac{\text{d}S_2}{2} \int\limits_0^{N} \frac{\text{d}S_3}{3} \int\limits_0^{N} \frac{\text{d}S_6}{6} \int\limits_0^{N} \frac{\text{d}S_7}{7} \int\limits_0^{N} \frac{\text{d}S_8}{8} \\
