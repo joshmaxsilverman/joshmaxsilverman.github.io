@@ -46,6 +46,18 @@ $$ \frac{1}{1-x^2}\frac{1}{1-x^3}\frac{1}{1-x^6}\frac{1}{1-x^7}\frac{1}{1-x^8}. 
 
 doing this expansion and taking the coefficient on $x^{20}$ gets $24$ ways to form the score of $20$.
 
+```python
+import sympy as sp
+from sympy.polys.rings import ring
+from sympy.polys.ring_series import rs_series_inversion
+
+R, x = ring("x", sp.ZZ)
+denom = (1 - x**2) * (1 - x**3) * (1 - x**6) * (1 - x**7) * (1 - x**8)
+series = rs_series_inversion(denom, x, 21)
+
+coeff = series.coeff(x**20)
+```
+
 ### Extra credit
 
 for the general question, i thought to manipulate the polynomials above, take residues, and so on before striking on a clean solution space approach.
@@ -79,18 +91,6 @@ $$ \gamma_N \approx \frac{1}{2\cdot3\cdot6\cdot7\cdot8}\int\limits_0^{N} \text{d
 the integral comes to $\frac1{4!} N^4$ so, the scaling coefficient $A$ is $\frac{1}{4!}\frac{1}{2\cdot 3\cdot 6\cdot 7\cdot 8}. $
 
 plotting $\gamma_N/N^4$, the plot clearly asymptotes to $A.$
-
-```python
-import sympy as sp
-from sympy.polys.rings import ring
-from sympy.polys.ring_series import rs_series_inversion
-
-R, x = ring("x", sp.ZZ)
-denom = (1 - x**2) * (1 - x**3) * (1 - x**6) * (1 - x**7) * (1 - x**8)
-series = rs_series_inversion(denom, x, 2001)
-
-coeffs = [ int(series.coeff(x**n)) for n in range(2001) ]
-```
 
 ![](/img/2026-12-04-fiddler-scorigami-asymptotics.png){:width="450 px" class="image-centered" caption="Normalized coefficients $\gamma_N / N^4$ from the generating function expansion for $N \le 2000$ (blue) converging to the horizontal asymptote $A = \frac{1\}{4!\cdot 2\cdot 3\cdot 6\cdot 7\cdot 8\} = \frac{1\}{48384\}$ (gold)."}
 
