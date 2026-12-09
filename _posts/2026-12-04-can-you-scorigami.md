@@ -96,6 +96,23 @@ the integral comes to $\frac1{4!} N^4$ so, the scaling coefficient $A$ is $\frac
 
 plotting $\gamma_N/N^4$, the plot clearly asymptotes to $A.$
 
-![](/img/2026-12-04-fiddler-scorigami-asymptotics.png){:width="600 px" class="image-centered" caption="Normalized coefficients $\gamma_N / N^4$ from the generating function expansion for $N \le 2000$ (blue) converging to the horizontal asymptote $A = \frac{1\}{4!\cdot 2\cdot 3\cdot 6\cdot 7\cdot 8\} = \frac{1\}{48384\}$ (gold)."}
+it is clear from inspection that there is a term proportional to $1/N$ on top of the asymptotic value in $\Gamma_N/N^4$.
+this is a hint that we have neglected something one dimension less than the full solution space.
+in fact, because we integrate starting from zero, any solution that's on the boundary of the space only gets half a unit of its little patch of space.
+
+so how many solutions are there with a zeroed out variable?
+if for instance we leave out $2$ then we have a similar condition for success $3N_3 + 6N_3 + 7N_7 + 8N_8 = N$ which is the same problem again, one dimension down. this contributes to the integral a term like 
+
+$$ \frac12 \frac{1}{3!}\frac{1}{3\cdot 6\cdot 7\cdot 8}N^3 $$
+
+the $\frac12$ is because we already counted half of the patch and the rest follows the logic from before.
+
+so, taking the other zeroed out numbers into account, the second order correction is 
+
+$$ \gamma_N \approx A N^4 + \overbrace{\frac12\frac{1}{3!}\left(\frac{1}{3\cdot 6\cdot 7\cdot 8} + \ldots + \frac{1}{2\cdot 3\cdot 6\cdot 7} \right)}^B N^3. $$
+
+the second order correction is plotted in salmon on the plot, and accounts for almost all of the outstanding error.
+
+![](/img/2026-12-04-fiddler-scorigami-asymptotics.png){:width="600 px" class="image-centered" caption="Normalized coefficients $\gamma_N / N^4$ from the expansion for $N$ (blue) converging to the horizontal asymptote $A = \frac{1\}{4!\cdot 2\cdot 3\cdot 6\cdot 7\cdot 8\} = \frac{1\}{48384\}$ (gold). The second order correction is also plotted (salmon) that takes into account the faces where each number is zeroed out."}
 
 <br>
