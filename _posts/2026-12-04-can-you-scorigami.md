@@ -31,8 +31,8 @@ hide_from_recent: true
 
 ## Solution
 
-for the first part, we can represent the number of $2$s, $3$s, ... used by polynomials.
-for e.g. $7$, zero used $7$s corresponds to 1, one used 7 corresponds to $x^7$, two used 7s corresponds to x^{14}, and so on.
+for the first part, we can represent the number of 2s, 3s, ... used by polynomials.
+for e.g. $7$, zero used 7s corresponds to 1, one used 7 corresponds to $x^7$, two used 7s corresponds to $x^{14}$, and so on.
 were $N$ infinite then the legitimate choices for $7$ would be represented by 
 
 $$ 1 + x^7 + x^{14} + x^{21} + \ldots = \frac{1}{1-x^7}. $$
@@ -46,25 +46,39 @@ $$ \frac{1}{1-x^2}\frac{1}{1-x^3}\frac{1}{1-x^6}\frac{1}{1-x^7}\frac{1}{1-x^8}. 
 
 doing this expansion and taking the coefficient on $x^{20}$ gets $24$ ways to form the score of $20$.
 
+```python
+import sympy as sp
+from sympy.polys.rings import ring
+from sympy.polys.ring_series import rs_series_inversion
+
+R, x = ring("x", sp.ZZ)
+denom = (1 - x**2) * (1 - x**3) * (1 - x**6) * (1 - x**7) * (1 - x**8)
+series = rs_series_inversion(denom, x, 21)
+
+coeff = series.coeff(x**20)
+```
+
 ### Extra credit
 
-for the general question, i tried manipulating the polynomials above, taking residues, and so on before striking on a very clean solution space approach.
+for the general question, i thought to manipulate the polynomials above, take residues, and so on before striking on a clean solution space approach.
 
-what volume of the solution space $(N_2,N_3,N_6,N_7,N_8)$ corresponds to valid deconstructions of $N$?
+what sub-volume of the solution space corresponds to valid deconstructions of $N$?
 
-if a particular point is valid, then $2N_2 + 3N_3 + 6N_6 + 7N_7 + 8N+9 = N$.
-so, we can integrate the $\delta$-distribution over all possible combos
+if a particular point $\left(N_2,N_3,N_6,N_7,N_8\right)$ is valid, then $2N_2 + 3N_3 + 6N_6 + 7N_7 + 8N_9 = N$.
+approximating the discrete sum as a volume integral over solution space, we can integrate the $\delta$-distribution over all possible combos (there can be at most $N/2$ twos, $N/3$ threes, and so on...)
 
 $$ \begin{align}
-	\gamma_N \approx \int\limits_0^{\frac12N} &\text{d}N_2 \int\limits_0^{\frac13N} \text{d}N_3 \int\limits_0^{\frac16N} \text{d}N_6 \int\limits_0^{\frac17N} \text{d}N_7 \int\limits_0^{\frac18N} \text{d}N_8 \\ &\delta\left(2N_2 + 3N_3 + 6N_6 + 7N_7 + 8N_8 - N\right). 
+		\gamma_N \approx \int\limits_0^{\frac12N} &\text{d}N_2 \int\limits_0^{\frac13N} \text{d}N_3 \int\limits_0^{\frac16N} \text{d}N_6 \int\limits_0^{\frac17N} \text{d}N_7 \int\limits_0^{\frac18N} \text{d}N_8 \\ 
+		&\delta\left(2N_2 + 3N_3 + 6N_6 + 7N_7 + 8N_8 - N\right). 
 	\end{align}
 $$
 
-changing variables from the $N_j$ to the subtotals from each kind of number $S_j = j N_j$ we get 
+changing variables from the $N_j$ to the subtotals from each kind of number $S_j = j \cdot N_j$ we get 
 
-$$ \begin{align}
-	\gamma_N \approx \int\limits_0^{N} &\frac{\text{d}S_2}{2} \int\limits_0^{N} \frac{\text{d}S_3}{3} \int\limits_0^{N} \frac{\text{d}S_6}{6} \int\limits_0^{N} \frac{\text{d}S_7}{7} \int\limits_0^{N} \frac{\text{d}S_8}{8} \\
-	&\delta\left(S_2 + S_3 + S_6 + S_7 + S_8 - N\right). 
+$$ 
+	\begin{align}
+		\gamma_N \approx \int\limits_0^{N} &\frac{\text{d}S_2}{2} \int\limits_0^{N} \frac{\text{d}S_3}{3} \int\limits_0^{N} \frac{\text{d}S_6}{6} \int\limits_0^{N} \frac{\text{d}S_7}{7} \int\limits_0^{N} \frac{\text{d}S_8}{8} \\
+		&\delta\left(S_2 + S_3 + S_6 + S_7 + S_8 - N\right). 
 	\end{align}
 $$
 
@@ -74,24 +88,14 @@ in other words, we have no choice for $S_8.$
 $S_7$ can range from zero up to what's left over after picking $S_2, S_3,$ and $S_6$. 
 the same logic applies to $S_2, S_3,$ and $S_6$ so
 
-$$ \gamma_N \approx \frac{1}{2\cdot3\cdot6\cdot7\cdot8}\int\limits_0^{N} \text{d}S_2 \int\limits_0^{N-S_2} \text{d}S_3 \int\limits_0^{N-S_2-S_3} \text{d}S_6 \int\limits_0^{N-S_2-S_3-S_6} \text{d}S_7. $$
+$$ 
+	\gamma_N \approx \frac{1}{2\cdot3\cdot6\cdot7\cdot8}\int\limits_0^{N} \text{d}S_2 \int\limits_0^{N-S_2} \text{d}S_3 \int\limits_0^{N-S_2-S_3} \text{d}S_6 \int\limits_0^{N-S_2-S_3-S_6} \text{d}S_7. 
+$$
 
 the integral comes to $\frac1{4!} N^4$ so, the scaling coefficient $A$ is $\frac{1}{4!}\frac{1}{2\cdot 3\cdot 6\cdot 7\cdot 8}. $
 
-plotting $\gamma_N/N^4$, the plot clearly asymptotes t $A.$
+plotting $\gamma_N/N^4$, the plot clearly asymptotes to $A.$
 
-```python
-import sympy as sp
-from sympy.polys.rings import ring
-from sympy.polys.ring_series import rs_series_inversion
-
-R, x = ring("x", sp.ZZ)
-denom = (1 - x**2) * (1 - x**3) * (1 - x**6) * (1 - x**7) * (1 - x**8)
-series = rs_series_inversion(denom, x, 2001)
-
-coeffs = [ int(series.coeff(x**n)) for n in range(2001) ]
-```
-
-![](/img/2026-12-04-fiddler-scorigami-asymptotics.png){:width="450 px" class="image-centered" caption="Normalized coefficients $\gamma_N / N^4$ from the generating function expansion for $N \le 2000$ (blue) converging to the horizontal asymptote $A = \frac{1\}{4!\cdot 2\cdot 3\cdot 6\cdot 7\cdot 8\} = \frac{1\}{48384\}$ (gold)."}
+![](/img/2026-12-04-fiddler-scorigami-asymptotics.png){:width="600 px" class="image-centered" caption="Normalized coefficients $\gamma_N / N^4$ from the generating function expansion for $N \le 2000$ (blue) converging to the horizontal asymptote $A = \frac{1\}{4!\cdot 2\cdot 3\cdot 6\cdot 7\cdot 8\} = \frac{1\}{48384\}$ (gold)."}
 
 <br>
