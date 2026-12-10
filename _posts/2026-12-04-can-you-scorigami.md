@@ -31,20 +31,20 @@ hide_from_recent: true
 
 ## Solution
 
-for the first part, we can represent the number of 2s, 3s, ... used by polynomials.
-for e.g. $7$, zero used 7s corresponds to 1, one used 7 corresponds to $x^7$, two used 7s corresponds to $x^{14}$, and so on.
-were $N$ infinite then the legitimate choices for $7$ would be represented by 
+For the first part, we can use polynomials to represent the valid usage of the numbers $2$'s, $3$'s, ....
+For example, zero used 7s corresponds to $x^0$, one used 7 corresponds to $x^7$, two used 7s corresponds to $x^{14}$, and so on.
+So, the legitimate choices for how many $7$'s to use is represented by 
 
 $$ 1 + x^7 + x^{14} + x^{21} + \ldots = \frac{1}{1-x^7}. $$
 
 we can do the same for the other choices.
-if we multiply them all together, then the coefficient on $x^N$ corresponds to the number of ways to form the number $N$ out of $2,3,6,7,$ and $8$.
+Then, if we multiply them together, the coefficient on $x^N$ corresponds to the number of valid ways to form the number $N$ out of $2,3,6,7,$ and $8$.
 
-so, we can just expand 
+So, we can just expand 
 
 $$ \frac{1}{1-x^2}\frac{1}{1-x^3}\frac{1}{1-x^6}\frac{1}{1-x^7}\frac{1}{1-x^8}. $$
 
-doing this expansion and taking the coefficient on $x^{20}$ gets $24$ ways to form the score of $20$.
+Doing this and taking the coefficient on $x^{20}$ gets $24$ ways to form the score of $20$.
 
 ```python
 import sympy as sp
@@ -60,12 +60,22 @@ coeff = series.coeff(x**20)
 
 ### Extra credit
 
-for the general question, i thought to manipulate the polynomials above, take residues, and so on before striking on a clean solution space approach.
+For the general question, I thought to manipulate the polynomials above, take residues, and so on before striking on a clean solution space approach.
 
-what sub-volume of the solution space corresponds to valid deconstructions of $N$?
+What sub-volume of the solution space corresponds to valid deconstructions of $N$?
 
-if a particular point $\left(N_2,N_3,N_6,N_7,N_8\right)$ is valid, then $2N_2 + 3N_3 + 6N_6 + 7N_7 + 8N_9 = N$.
-approximating the discrete sum as a volume integral over solution space, we can integrate the $\delta$-distribution over all possible combos (there can be at most $N/2$ twos, $N/3$ threes, and so on...)
+If a particular point $\left(N_2,N_3,N_6,N_7,N_8\right)$ is valid, then it will satisfy 
+
+$$2N_2 + 3N_3 + 6N_6 + 7N_7 + 8N_9 = N$$
+
+and the number of valid solutions will be trivially given by (there can be at most $N/2$ twos, $N/3$ threes, and so on...)
+
+$$ \sum_{N_2=0}^{\frac12N} \sum_{N_3=0}^{\frac13N} \sum_{N_6=0}^{\frac16N} \sum_{N_7=0}^{\frac17N} \sum_{N_8=0}^{\frac18N} \mathcal{I}(2N_2 + 3N_3 + 6N_6 + 7N_7 + 8N_9 = N) $$
+
+where $\mathcal{I}$ is the indicator function.
+
+We can approximate the discrete sum by a volume integral over solution space. 
+Replacing the indicator function with the $\delta$-distribution over all possible combos
 
 $$ \begin{align}
 		\gamma_N \approx \int\limits_0^{\frac12N} &\text{d}N_2 \int\limits_0^{\frac13N} \text{d}N_3 \int\limits_0^{\frac16N} \text{d}N_6 \int\limits_0^{\frac17N} \text{d}N_7 \int\limits_0^{\frac18N} \text{d}N_8 \\ 
@@ -73,7 +83,7 @@ $$ \begin{align}
 	\end{align}
 $$
 
-changing variables from the $N_j$ to the subtotals from each kind of number $S_j = j \cdot N_j$ we get 
+Changing variables from the $N_j$ to the subtotals from each kind of number $S_j = j \cdot N_j$, we get 
 
 $$ 
 	\begin{align}
@@ -82,37 +92,39 @@ $$
 	\end{align}
 $$
 
-the $\delta$-distribution ensures that all these solutions add up to $N$ so $S_8$ has to make up whatever headspace is left over after picking $S_2, S_3, S_6,$ and $S_7$.
-in other words, we have no choice for $S_8.$
+The $\delta$-distribution ensures that all these solutions add up to $N$, so $S_8$ has to make up whatever headspace is left over after picking $S_2, S_3, S_6,$ and $S_7$.
+In other words, we have no choice for $S_8.$
 
 $S_7$ can range from zero up to what's left over after picking $S_2, S_3,$ and $S_6$. 
-the same logic applies to $S_2, S_3,$ and $S_6$ so
+The same logic applies to $S_2, S_3,$ and $S_6$ so
 
 $$ 
 	\gamma_N \approx \frac{1}{2\cdot3\cdot6\cdot7\cdot8}\int\limits_0^{N} \text{d}S_2 \int\limits_0^{N-S_2} \text{d}S_3 \int\limits_0^{N-S_2-S_3} \text{d}S_6 \int\limits_0^{N-S_2-S_3-S_6} \text{d}S_7. 
 $$
 
-the integral comes to $\frac1{4!} N^4$ so, the scaling coefficient $A$ is $\frac{1}{4!}\frac{1}{2\cdot 3\cdot 6\cdot 7\cdot 8}. $
+The integral comes to $\frac1{4!} N^4$ so, the scaling coefficient $A$ is $\frac{1}{4!}\frac{1}{2\cdot 3\cdot 6\cdot 7\cdot 8}. $
 
-plotting $\gamma_N/N^4$, the plot clearly asymptotes to $A.$
+Plotting $\gamma_N/N^4$ (gold curve), it clearly asymptotes to $A$ as $N$ gets large.
 
-it is clear from inspection that there is a term proportional to $1/N$ on top of the asymptotic value in $\Gamma_N/N^4$.
-this is a hint that we have neglected something one dimension less than the full solution space.
-in fact, because we integrate starting from zero, any solution that's on the boundary of the space only gets half a unit of its little patch of space.
+![](/img/2026-12-04-fiddler-scorigami-asymptotics.png){:width="600 px" class="image-centered" caption="Normalized coefficients $\gamma_N / N^4$ from the expansion for $N$ (blue) converging to the horizontal asymptote $A = \frac{1\}{4!\cdot 2\cdot 3\cdot 6\cdot 7\cdot 8\} = \frac{1\}{48384\}$ (gold). The second order correction is also plotted (salmon) that takes into account the faces where each number is zeroed out."}
 
-so how many solutions are there with a zeroed out variable?
-if for instance we leave out $2$ then we have a similar condition for success $3N_3 + 6N_3 + 7N_7 + 8N_8 = N$ which is the same problem again, one dimension down. this contributes to the integral a term like 
+It is clear from inspection of the blue data points that there is a term proportional to $1/N$ on top of the asymptotic value in $\Gamma_N/N^4$.
+This is a hint that we've neglected something that's one dimension less than the full solution space.
+In fact, because we integrate starting from zero, any solution that's on the boundary of the space only gets half of the little patch of space that it is due.
+
+So how many solutions are there with a zeroed out variable?
+If for instance we left out $2$ then we'd have a similar condition $3N_3 + 6N_3 + 7N_7 + 8N_8 = N$ which is the same problem again, one dimension down. 
+This contributes to the integral a term like 
 
 $$ \frac12 \frac{1}{3!}\frac{1}{3\cdot 6\cdot 7\cdot 8}N^3 $$
 
-the $\frac12$ is because we already counted half of the patch and the rest follows the logic from before.
+The $\frac12$ is because we already counted half of the patch and the integral follows the logic from before.
 
-so, taking the other zeroed out numbers into account, the second order correction is 
+So, taking the other zeroed out numbers into account, the second order correction is 
 
 $$ \gamma_N \approx A N^4 + \overbrace{\frac12\frac{1}{3!}\left(\frac{1}{3\cdot 6\cdot 7\cdot 8} + \ldots + \frac{1}{2\cdot 3\cdot 6\cdot 7} \right)}^B N^3. $$
 
-the second order correction is plotted in salmon on the plot, and accounts for almost all of the outstanding error.
+The second order correction, plotted in salmon on the plot, accounts for almost all the outstanding error.
 
-![](/img/2026-12-04-fiddler-scorigami-asymptotics.png){:width="600 px" class="image-centered" caption="Normalized coefficients $\gamma_N / N^4$ from the expansion for $N$ (blue) converging to the horizontal asymptote $A = \frac{1\}{4!\cdot 2\cdot 3\cdot 6\cdot 7\cdot 8\} = \frac{1\}{48384\}$ (gold). The second order correction is also plotted (salmon) that takes into account the faces where each number is zeroed out."}
 
 <br>
