@@ -31,9 +31,9 @@ hide_from_recent: true
 
 ## Solution
 
-For the first part, we can use polynomials to represent the valid usage of the numbers $2$'s, $3$'s, ....
-For example, zero used 7s corresponds to $x^0$, one used 7 corresponds to $x^7$, two used 7s corresponds to $x^{14}$, and so on.
-So, the legitimate choices for how many $7$'s to use is represented by 
+For the first part, we can use polynomials to represent the valid usage of the numbers $2$s, $3$s, ....
+For example, zero used $7$s corresponds to $x^0$, one used $7$ corresponds to $x^7$, two used $7$s corresponds to $x^{14}$, and so on.
+So, the legitimate choices for how many $7$s to use is represented by 
 
 $$ 1 + x^7 + x^{14} + x^{21} + \ldots = \frac{1}{1-x^7}. $$
 
