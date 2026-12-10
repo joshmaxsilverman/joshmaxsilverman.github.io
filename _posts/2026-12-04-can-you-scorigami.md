@@ -122,7 +122,7 @@ The $\frac12$ is because we already counted half of the patch and the integral f
 
 So, taking the other zeroed out numbers into account, the second order correction is 
 
-$$ \gamma_N \approx A N^4 + \overbrace{\frac12\frac{1}{3!}\left(\frac{1}{3\cdot 6\cdot 7\cdot 8} + \ldots + \frac{1}{2\cdot 3\cdot 6\cdot 7} \right)}^B N^3. $$
+$$ \gamma_N \approx A N^4 + \overbrace{\frac12\frac{1}{3!}\left(\frac{1}{3\cdot 6\cdot 7\cdot 8} + \frac{1}{2\cdot 3\cdot 7\cdot 8} + \ldots + \frac{1}{2\cdot 3\cdot 6\cdot 7} \right)}^B N^3. $$
 
 The second order correction, plotted in salmon on the plot, accounts for almost all the outstanding error.
 
