@@ -68,9 +68,9 @@ If a particular point $\left(N_2,N_3,N_6,N_7,N_8\right)$ is valid, then it will 
 
 $$2N_2 + 3N_3 + 6N_6 + 7N_7 + 8N_9 = N$$
 
-and the number of valid solutions will be trivially given by (there can be at most $N/2$ twos, $N/3$ threes, and so on...)
+and the number of valid solutions is trivially (there can be at most $N/2$ twos, $N/3$ threes, and so on...)
 
-$$ \sum_{N_2=0}^{\frac12N} \sum_{N_3=0}^{\frac13N} \sum_{N_6=0}^{\frac16N} \sum_{N_7=0}^{\frac17N} \sum_{N_8=0}^{\frac18N} \mathcal{I}(2N_2 + 3N_3 + 6N_6 + 7N_7 + 8N_9 = N) $$
+$$ \sum_{N_2=0}^{\frac12N} \sum_{N_3=0}^{\frac13N} \sum_{N_6=0}^{\frac16N} \sum_{N_7=0}^{\frac17N} \sum_{N_8=0}^{\frac18N} \mathcal{I}(2N_2 + 3N_3 + 6N_6 + 7N_7 + 8N_9 = N), $$
 
 where $\mathcal{I}$ is the indicator function.
 
