@@ -66,11 +66,11 @@ What sub-volume of the solution space corresponds to valid deconstructions of $N
 
 If a particular point $\left(N_2,N_3,N_6,N_7,N_8\right)$ is valid, then it will satisfy 
 
-$$2N_2 + 3N_3 + 6N_6 + 7N_7 + 8N_9 = N$$
+$$2N_2 + 3N_3 + 6N_6 + 7N_7 + 8N_8 = N$$
 
 and the number of valid solutions is trivially (there can be at most $N/2$ twos, $N/3$ threes, and so on...)
 
-$$ \sum_{N_2=0}^{\frac12N} \sum_{N_3=0}^{\frac13N} \sum_{N_6=0}^{\frac16N} \sum_{N_7=0}^{\frac17N} \sum_{N_8=0}^{\frac18N} \mathcal{I}(2N_2 + 3N_3 + 6N_6 + 7N_7 + 8N_9 = N), $$
+$$ \sum_{N_2=0}^{\frac12N} \sum_{N_3=0}^{\frac13N} \sum_{N_6=0}^{\frac16N} \sum_{N_7=0}^{\frac17N} \sum_{N_8=0}^{\frac18N} \mathcal{I}(2N_2 + 3N_3 + 6N_6 + 7N_7 + 8N_8 = N), $$
 
 where $\mathcal{I}$ is the indicator function.
 
@@ -108,7 +108,7 @@ Plotting $\gamma_N/N^4$ (gold curve), it clearly asymptotes to $A$ as $N$ gets l
 
 ![](/img/2026-12-04-fiddler-scorigami-asymptotics.png){:width="600 px" class="image-centered" caption="Normalized coefficients $\gamma_N / N^4$ from the expansion for $N$ (blue) converging to the horizontal asymptote $A = \frac{1\}{4!\cdot 2\cdot 3\cdot 6\cdot 7\cdot 8\} = \frac{1\}{48384\}$ (gold). The second order correction is also plotted (salmon) that takes into account the faces where each number is zeroed out."}
 
-It is clear from inspection of the blue data points that there is a term proportional to $1/N$ on top of the asymptotic value in $\Gamma_N/N^4$.
+It is clear from inspection of the blue data points that there is a term proportional to $1/N$ on top of the asymptotic value in $\gamma_N/N^4$.
 This is a hint that we've neglected something that's one dimension less than the full solution space.
 In fact, because we integrate starting from zero, any solution that's on the boundary of the space only gets half of the little patch of space that it is due.
 
